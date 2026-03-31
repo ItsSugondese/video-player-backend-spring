@@ -1,0 +1,58 @@
+server:
+  port: 9002
+  servlet:
+    context-path: /api
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/video_player
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 300
+      connection-timeout: 600000
+      idle-timeout: 60000
+      max-lifetime: 1800
+      leak-detection-threshold: 600000
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: false
+    hibernate:
+      ddl-auto: update  # Use 'update' for production, 'create-drop' for dev/testing
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/auth
+
+# JWT Configuration
+jwt:
+   secret: 28472B4B6250655368566D5970337336763979244226452948404D635166546A
+   access-token-expiration: 9000000
+  # 15 minutes     #900000
+   refresh-token-expiration: 2592000000
+  # 30 days   2592000000
+   max-active-sessions: 5
+mybatis:
+  mapper-locations: classpath*:/mybatis/*.xml # Tells mybatis to look in resources/mybatis for XML com.infodev.oauthserver.mappers
+  type-aliases-package: com.lazy.videoplayer.dto.* # Tells mybatis to look for our POJO class in the right package
+  configuration:
+    map-underscore-to-camel-case: true #converts underscore of db into camelcase
+
+frontend:
+  url: http://localhost:3000
+
+backend:
+  client_id: react-client
+  client_secret: secret
+
+
+springdoc:
+  swagger-ui:
+    path: /swagger
